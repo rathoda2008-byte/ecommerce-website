@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Roasted Bean | Artisanal Coffeehouse</title>
+    <style>
+        /* --- Design Tokens & Variables --- */
+        :root {
+            --bg-dark: #1b1210;
+            --bg-card: #281c19;
+            --accent-gold: #d4af37;
+            --text-light: #f7f4ef;
+            --text-muted: #bdafa9;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        /* --- Global Resets --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Layout Helper System --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 0.75rem auto 0;
+        }
+
+        /* --- Header Navigation --- */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            padding: 2rem 0;
+            background: linear-gradient(to bottom, rgba(27,18,16,0.8), transparent);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(27, 18, 16, 0.7), rgba(27, 18, 16, 0.9)), 
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            text-align: center;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--accent-gold);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 8rem 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* --- Menu Section --- */
+        .menu {
+            padding: 8rem 0;
+            background-color: var(--bg-card);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem 5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .menu-details h4 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .menu-details p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .menu-price {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            padding-left: 1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 5rem 0 3rem;
+            background-color: #120b09;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h5 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(189, 175, 169, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Responsive Optimization Breakpoints --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3.5rem; }
+            .about-grid, .menu-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .about-image img { height: 350px; }
+        }
+
+        @media (max-width: 768px) {
+            header .container { flex-direction: column; gap: 1.5rem; }
+            nav a { margin: 0 1rem; }
+            .hero h1 { font-size: 2.8rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">The Roasted<span>Bean.</span></a>
+            <nav>
+                <a href="#about">Our Story</a>
+                <a href="#menu">Menu</a>
+                <a href="#contact">Find Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Crafting Exceptional Slow Mornings</h1>
+                <p>Sustainably sourced micro-lots, roasted locally, and served precisely the way coffee was born to be enjoyed.</p>
+                <a href="#menu" class="btn">View Daily Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Grown Responsibly, Brewed Meticulously</h3>
+                    <p>We work directly alongside generational smallholder farms spanning Ethiopia, Colombia, and Sumatra. By implementing traceably transparent green bean purchasing pipelines, we guarantee fair compensation models straight to our growers.</p>
+                    <p>Back home, every single batch passes through rigorous chemical and sensory QC profile logs before completing final extraction steps right into your porcelain cup.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=800&auto=format&fit=crop" alt="Pouring fresh filter coffee setup">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">The Seasonal Menu</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Single-Origin Espresso</h4>
+                        <p>Rotating single-origin selection served neat with a sparkling water back.</p>
+                    </div>
+                    <div class="menu-price">$4.25</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>V60 Pour Over</h4>
+                        <p>Meticulously hand-filtered coffee showcasing bright, pristine floral notes.</p>
+                    </div>
+                    <div class="menu-price">$5.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Velvet Oat Latte</h4>
+                        <p>Double espresso folded with silky, micro-foamed organic oat milk.</p>
+                    </div>
+                    <div class="menu-price">$5.75</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Cold Brew Tonic</h4>
+                        <p>18-hour cold extract brightened up with premium tonic and citrus rind.</p>
+                    </div>
+                    <div class="menu-price">$6.00</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Cardamom Bun</h4>
+                        <p>Baked fresh daily using laminated Brioche style dough and Swedish spice blend.</p>
+                    </div>
+                    <div class="menu-price">$4.75</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Almond Croissant</h4>
+                        <p>Flaky twice-baked french pastry loaded inside with dense vanilla frangipane.</p>
+                    </div>
+                    <div class="menu-price">$5.25</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h5>Hours</h5>
+                    <p>Weekdays: 6:30 AM — 5:00 PM<br>Weekends: 7:30 AM — 4:00 PM</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Location</h5>
+                    <p>742 Roaster's Alley Way<br>Manhattan, NY 10012</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Get In Touch</h5>
+                    <p>hello@theroastedbean.com<br>+1 (555) 234-8910</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 The Roasted Bean Coffeehouse. Built elegantly.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
